@@ -1,6 +1,6 @@
 dependencies:
 - name: nextcloud
   repository: https://nextcloud.github.io/helm/
-  version: 9.4.1
-digest: sha256:4061c443b9e3af22200fb7c95d889a5b20bc260098c5479707340e37cd14f5e2
-generated: "2026-10-26T17:36:01.474807503Z"
+  version: 9.4.7
+digest: sha256:7469f4f51edaf8265eecac12674db6dd15562be309515ba17ad6e8f370bb76dd
+generated: "2026-12-22T04:04:13.706024476Z"
