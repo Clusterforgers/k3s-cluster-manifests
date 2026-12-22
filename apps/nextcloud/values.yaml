@@ -84,10 +84,24 @@ nextcloud:
       - name: family-photos
         persistentVolumeClaim:
           claimName: family-photos-shared
+      # Photos uploaded through the Immich app, shown read-only in Nextcloud.
+      # The claim is RWO, which works because both pods are pinned to queen.
+      # Keep readOnly on the claim itself: it stops fsGroup above from changing
+      # the ownership of every file in Immich's volume.
+      - name: immich-library
+        persistentVolumeClaim:
+          claimName: immich-library
+          readOnly: true
 
     extraVolumeMounts:
       - name: family-photos
         mountPath: /mnt/family-photos
+      # "admin" is the storage label of the Familien Thomsen account in Immich.
+      # Only that folder is mounted, not thumbnails or database backups.
+      - name: immich-library
+        mountPath: /mnt/immich-uploads
+        subPath: library/admin
+        readOnly: true
 
   internalDatabase:
     enabled: false
