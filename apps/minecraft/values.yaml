@@ -1,7 +1,4 @@
 minecraft:
-  # Temporarily stopped while the data dir is swapped from StoneBlock 4 to Vanilla+.
-  replicaCount: 0
-
   nodeSelector:
     kubernetes.io/hostname: bullet
 
@@ -10,22 +7,38 @@ minecraft:
 
   minecraftServer:
     eula: "TRUE"
-    type: FTBA
-    # FTB StoneBlock 4 1.23.0 (MC 1.21.1 / NeoForge 21.1.250). Pinned so a
-    # resync doesn't silently upgrade the pack under an existing world.
-    ftbModpackId: 130
-    ftbModpackVersionId: 100554
+    # Vanilla+ 1.0.0 (MC 1.21.1 / NeoForge 21.1.268), a private Modrinth pack.
+    # It isn't on Modrinth publicly, so the .mrpack is copied by hand onto the
+    # data PVC at /data/vanillaplus.mrpack (see MODRINTH_MODPACK below). To
+    # update the pack, copy the new .mrpack over that file and restart the pod.
+    # Client-only mods (Sodium, Iris, ...) are marked as such in the pack and
+    # are skipped on the server automatically.
+    type: MODRINTH
     serviceType: LoadBalancer
     memory: 11264M
-    motd: "StoneBlock 4"
+    motd: "Vanilla+"
     overrideServerProperties: true
     rcon:
       enabled: true
       password: "changeme123"
+    extraPorts:
+      # Simple Voice Chat (in the pack) listens on UDP 24454.
+      - name: voicechat
+        containerPort: 24454
+        protocol: UDP
+        service:
+          enabled: true
+          embedded: false
+          type: LoadBalancer
+          port: 24454
+
+  extraEnv:
+    MODRINTH_MODPACK: /data/vanillaplus.mrpack
 
   startupProbe:
     enabled: true
-    failureThreshold: 30
+    # first boot installs NeoForge and downloads ~70 mods
+    failureThreshold: 60
     periodSeconds: 10
 
   resources:
