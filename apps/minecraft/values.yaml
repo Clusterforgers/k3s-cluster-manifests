@@ -21,6 +21,13 @@ minecraft:
     levelSeed: "450078368832889801"
     # 0 = anyone can build at spawn (default 16 blocks is ops-only)
     spawnProtection: 0
+    # Server-side only (players don't need them): Chunky pregenerates the world,
+    # Kit's Chunky Offline runs it only while nobody is online. Its config is
+    # /data/config/kits_chunky_offline.properties on the PVC (fixed 3000 radius;
+    # the default grows forever until 10 GB free).
+    modUrls:
+      - https://cdn.modrinth.com/data/fALzjamp/versions/LuFhm4eU/Chunky-NeoForge-1.4.23.jar
+      - https://mediafilez.forgecdn.net/files/9828/693/kits_chunky_offline-2.0.1.jar
     overrideServerProperties: true
     rcon:
       enabled: true
