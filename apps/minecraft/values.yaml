@@ -1,4 +1,7 @@
 minecraft:
+  # Temporarily stopped while the data dir is swapped from StoneBlock 4 to Vanilla+.
+  replicaCount: 0
+
   nodeSelector:
     kubernetes.io/hostname: bullet
 
