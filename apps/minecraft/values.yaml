@@ -45,6 +45,10 @@ minecraft:
 
   extraEnv:
     MODRINTH_MODPACK: /data/vanillaplus.mrpack
+    # Stops the vanilla "kicked for floating too long" anti-fly check, which
+    # kicks laggy clients that desync (server thinks they hover). Friends-only
+    # server, so no anti-cheat is lost that matters.
+    ALLOW_FLIGHT: "TRUE"
 
   startupProbe:
     enabled: true
