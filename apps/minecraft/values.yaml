@@ -17,6 +17,8 @@ minecraft:
     serviceType: LoadBalancer
     memory: 11264M
     motd: "Vanilla+"
+    # Only applies when the world is first generated; changing it later does nothing.
+    levelSeed: "450078368832889801"
     overrideServerProperties: true
     rcon:
       enabled: true
