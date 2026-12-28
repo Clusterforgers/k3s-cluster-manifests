@@ -28,6 +28,9 @@ minecraft:
     modUrls:
       - https://cdn.modrinth.com/data/fALzjamp/versions/LuFhm4eU/Chunky-NeoForge-1.4.23.jar
       - https://mediafilez.forgecdn.net/files/9828/693/kits_chunky_offline-2.0.1.jar
+      # Creeper explosions hurt players but no longer break blocks (all other
+      # mob griefing, e.g. villager farms and piglin bartering, stays on).
+      - https://cdn.modrinth.com/data/flHpkyzN/versions/YouE7Rzi/no-creeper-grief-v.1.2.0.jar
     overrideServerProperties: true
     rcon:
       enabled: true
