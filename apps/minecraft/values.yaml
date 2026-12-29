@@ -1,7 +1,4 @@
 minecraft:
-  # Temporarily stopped while pre-generated chunks from the 1.0.0 pack are trimmed.
-  replicaCount: 0
-
   nodeSelector:
     kubernetes.io/hostname: bullet
 
