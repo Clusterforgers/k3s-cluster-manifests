@@ -59,6 +59,10 @@ spec:
             - name: MTG_ADMIN_USERNAME
               value: {{ . | quote }}
             {{- end }}
+            # The chat has GIFs only while this secret exists.
+            - name: KLIPY_KEY
+              valueFrom:
+                secretKeyRef: {name: magic-klipy, key: key, optional: true}
             - name: MTG_IMAGE_CACHE
               value: /cache/images
             - name: MTG_IMAGE_CACHE_MIB
