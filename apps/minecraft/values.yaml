@@ -1,4 +1,7 @@
 minecraft:
+  # Temporarily stopped while installing pack 1.2.0 and trimming unvisited chunks.
+  replicaCount: 0
+
   nodeSelector:
     kubernetes.io/hostname: bullet
 
